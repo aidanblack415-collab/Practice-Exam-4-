@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USCP Exam 4 Hard Practice Test</title>
+
+<style>
+body{
+    background:#0f172a;
+    color:white;
+    font-family:Arial, sans-serif;
+    margin:0;
+    padding:20px;
+}
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+.question{
+    background:#1e293b;
+    margin-bottom:20px;
+    padding:18px;
+    border-radius:10px;
+}
+button{
+    background:#38bdf8;
+    border:none;
+    padding:10px 16px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+.feedback{
+    margin-top:10px;
+    padding:10px;
+    border-radius:8px;
+    display:none;
+}
+.correct{
+    background:#14532d;
+}
+.incorrect{
+    background:#7f1d1d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>USCP Exam 4 Hard Practice Test</h1>
+<div id="quiz"></div>
+</div>
+
+<script>
+
+const questions = [
+
+{
+q:"Which statement BEST describes suspicious activity?",
+a:[
+"Any unusual behavior by a person in public",
+"Behavior consistent with pre-operational planning related to terrorism or criminal activity",
+"Any photography near Capitol Grounds",
+"Any loitering by unknown individuals"
+],
+c:1
+},
+
+{
+q:"Which group is MOST responsible for surveillance detection operations?",
+a:[
+"Only Investigations Division detectives",
+"Uniformed officers, CCTV operators, and other deployed personnel",
+"Only HDS personnel",
+"Only TAS investigators"
+],
+c:1
+},
+
+{
+q:"Which location would MOST likely be considered a hostile surveillance location?",
+a:[
+"A secured interior office with no windows",
+"Beneath a stairwell without line-of-sight",
+"A rooftop overlooking a target area",
+"A loading dock with restricted access only"
+],
+c:2
+},
+
+{
+q:"Which is NOT one of the three elements of surveillance detection?",
+a:[
+"Location",
+"Correlation",
+"Mistakes",
+"Intent"
+],
+c:3
+},
+
+{
+q:"An individual sits at a bus stop for over an hour watching barricades but never boards a bus. This is BEST classified as:",
+a:[
+"A constitutional activity only",
+"A hostile surveillance indicator",
+"A lawful protest action",
+"A disorderly conduct offense automatically"
+],
+c:1
+},
+
+{
+q:"Observed suspicious activity should correlate with:",
+a:[
+"Political ideology",
+"A vulnerable point and some action by an asset",
+"Prior criminal history",
+"Social media activity"
+],
+c:1
+},
+
+{
+q:"Reporting suspicious activity should be based on:",
+a:[
+"Race and culture indicators",
+"Political affiliations",
+"Observable and articulable behaviors",
+"Anonymous public opinion"
+],
+c:2
+},
+
+{
+q:"The FIRST goal during a field interview is to obtain:",
+a:[
+"A confession",
+"PII information",
+"The subject’s ideology",
+"Travel history"
+],
+c:1
+},
+
+{
+q:"Which is considered PII?",
+a:[
+"Favorite restaurant",
+"Political party",
+"Passport number",
+"Preferred social media"
+],
+c:2
+},
+
+{
+q:"A subject begins answering questions never asked and gives excessive detail. This may indicate:",
+a:[
+"Cooperation",
+"A cover story",
+"Confusion from intoxication only",
+"Truthfulness"
+],
+c:1
+},
+
+{
+q:"Which interview technique is specifically emphasized in intelligence collection?",
+a:[
+"Rapid confrontation",
+"Physical intimidation",
+"Rapport and elicitation",
+"Polygraph examination"
+],
+c:2
+},
+
+{
+q:"Terrorism is BEST defined as:",
+a:[
+"Violence motivated by ideology",
+"Crime for financial gain",
+"Disorderly protest activity",
+"Government criticism"
+],
+c:0
+},
+
+{
+q:"Which wave of terrorism focused heavily on political assassination?",
+a:[
+"Religious",
+"Nationalist",
+"Anarchist",
+"Right-wing"
+],
+c:2
+},
+
+{
+q:"The main goal of Al-Qaida was to:",
+a:[
+"Destroy NATO",
+"Drive the United States out of the Middle East",
+"Overthrow Congress",
+"Control European governments"
+],
+c:1
+},
+
+{
+q:"Decentralized terrorist groups are often harder to:",
+a:[
+"Fund",
+"Recruit for",
+"Surveil and infiltrate",
+"Radicalize"
+],
+c:2
+},
+
+{
+q:"Boogaloo extremists seek to provoke:",
+a:[
+"Economic collapse",
+"A Second Civil War",
+"Foreign military intervention",
+"Government surveillance reform"
+],
+c:1
+},
+
+{
+q:"DVE groups are organizations that:",
+a:[
+"Commit violence or crimes in service of ideology",
+"Focus solely on cybercrime",
+"Only engage in lawful protest",
+"Operate exclusively overseas"
+],
+c:0
+},
+
+{
+q:"What does NICER stand for after Neutralize?",
+a:[
+"Interdict",
+"Isolate",
+"Interrupt",
+"Immobilize"
+],
+c:1
+},
+
+{
+q:"If an active threat suspect barricades in an area containing NO victims and stops violence, officers should:",
+a:[
+"Immediately force entry",
+"Withdraw from the building",
+"Contain and isolate while remaining prepared to act",
+"Begin evidence collection"
+],
+c:2
+},
+
+{
+q:"Which is considered a STIMULUS during active threat response?",
+a:[
+"Blood trail",
+"Brass casings",
+"Gunshots",
+"Bodies"
+],
+c:2
+},
+
+{
+q:"Bodies and blood are considered:",
+a:[
+"Stimulus indicators",
+"Threat elimination factors",
+"Indicators only",
+"Secondary threat devices"
+],
+c:2
+},
+
+{
+q:"The Link-Up Procedure refers to:",
+a:[
+"Radio communication procedures",
+"Officers joining together to take action",
+"Establishing an ICS command post",
+"Evacuation procedures"
+],
+c:1
+},
+
+{
+q:"Loss of peripheral vision during stress is called:",
+a:[
+"Auditory exclusion",
+"Tunnel vision",
+"Hyper-awareness",
+"Stress fixation"
+],
+c:1
+},
+
+{
+q:"Accelerated heart rate and adrenaline rush are examples of:",
+a:[
+"Psychological effects only",
+"Physiological effects",
+"Indicators of panic disorder",
+"Signs of intoxication"
+],
+c:1
+},
+
+{
+q:"Mental preparation during active threat incidents is important because:",
+a:[
+"It eliminates fear",
+"It prevents all physiological effects",
+"It contributes to successful outcomes",
+"It guarantees tactical superiority"
+],
+c:2
+},
+
+{
+q:"Who should initiate ICS procedures at a suspicious package scene?",
+a:[
+"Only HDS",
+"The first arriving employee",
+"Only supervisors",
+"Only the Watch Commander"
+],
+c:1
+},
+
+{
+q:"If a suspicious package is located inside an X-ray machine, officers should:",
+a:[
+"Remove it carefully",
+"Leave it inside the machine",
+"Open it immediately",
+"Move it outside"
+],
+c:1
+},
+
+{
+q:"Minimum distance for handheld radios from suspected explosive devices is:",
+a:[
+"10 feet",
+"20 feet",
+"50 feet",
+"100 feet"
+],
+c:1
+},
+
+{
+q:"The Bravo officer during a 10-100S incident is primarily responsible for:",
+a:[
+"Operating the bridge",
+"Protecting the public and directing evacuation",
+"Negotiating with suspects",
+"Managing evidence"
+],
+c:1
+},
+
+{
+q:"HDS consists of which three teams?",
+a:[
+"Alpha, Bravo, Charlie",
+"Blue, Gold, Red",
+"North, South, East",
+"Response, Tactical, Intel"
+],
+c:1
+},
+
+{
+q:"ANFO is composed primarily of:",
+a:[
+"Gasoline and peroxide",
+"Ammonium nitrate and diesel fuel",
+"Black powder and propane",
+"Hydrogen peroxide and aluminum"
+],
+c:1
+},
+
+{
+q:"High explosives are characterized by:",
+a:[
+"Low pressure development",
+"Deflagration only",
+"A detonation wave",
+"Slow combustion"
+],
+c:2
+},
+
+{
+q:"Deflagration travels:",
+a:[
+"Faster than sound",
+"At the speed of light",
+"Slower than the speed of sound",
+"Only through gas"
+],
+c:2
+},
+
+{
+q:"Which section of ICS provides communications, transportation, and support?",
+a:[
+"Operations",
+"Planning",
+"Logistics",
+"Finance"
+],
+c:2
+},
+
+{
+q:"A subject making threats toward a Member of Congress should trigger contact with:",
+a:[
+"HDS",
+"TAS",
+"DMV",
+"CCB"
+],
+c:1
+},
+
+{
+q:"IOS is heavily involved in:",
+a:[
+"Routine traffic enforcement",
+"Demonstration monitoring and suspicious activity investigations",
+"Vehicle registration processing",
+"DUI enforcement only"
+],
+c:1
+},
+
+{
+q:"IOS will NOT:",
+a:[
+"Observe suspicious persons",
+"Assist with surveillance support",
+"Conduct your field interview for you",
+"Monitor demonstrations"
+],
+c:2
+},
+
+{
+q:"Under NO circumstances should personnel conduct:",
+a:[
+"Traffic enforcement",
+"Self-assigned investigations",
+"Pedestrian stops",
+"Field interviews"
+],
+c:1
+},
+
+{
+q:"Which is TRUE about citation release?",
+a:[
+"Felonies qualify automatically",
+"Open warrants are acceptable",
+"The arrestee must agree to be interviewed",
+"It requires supervisory approval in every case"
+],
+c:2
+},
+
+{
+q:"How long does USCP generally have to process a prisoner before transport to CCB?",
+a:[
+"1 hour",
+"2 hours",
+"3 hours",
+"6 hours"
+],
+c:2
+},
+
+{
+q:"If original probable cause dissipates during processing:",
+a:[
+"The prisoner remains locked up",
+"A PD-726 should be completed and the arrestee released",
+"The charge is downgraded automatically",
+"The arrestee must still go to CCB"
+],
+c:1
+},
+
+{
+q:"Which form documents an arrestee’s illness or injury?",
+a:[
+"PD-58",
+"PD-313",
+"PD-726",
+"FD-12"
+],
+c:1
+},
+
+{
+q:"CCB will refuse an injured prisoner without:",
+a:[
+"A supervisor memo",
+"A completed PD-313",
+"A criminal history check",
+"A TAS notification"
+],
+c:1
+},
+
+{
+q:"Notification to CIS is required for:",
+a:[
+"Only violent felonies",
+"All felonies",
+"All traffic arrests",
+"All PD-61Ds"
+],
+c:1
+},
+
+{
+q:"A mass arrest is defined as:",
+a:[
+"5 or more arrestees",
+"8 or more arrestees",
+"10 or more arrestees",
+"25 or more arrestees"
+],
+c:2
+},
+
+{
+q:"Groups of how many or more require a demonstration permit?",
+a:[
+"10",
+"25",
+"31",
+"50"
+],
+c:2
+},
+
+{
+q:"The green flashing light at an emergency scene identifies:",
+a:[
+"Staging",
+"Triage",
+"Command Post",
+"Medical sector"
+],
+c:2
+},
+
+{
+q:"Which is MOST associated with hostile surveillance mistakes?",
+a:[
+"Matching the baseline perfectly",
+"Dress or demeanor inconsistent with surroundings",
+"Avoiding all line-of-sight areas",
+"Using no technology"
+],
+c:1
+},
+
+{
+q:"Which statement BEST reflects prevention in law enforcement?",
+a:[
+"Crime can never be prevented",
+"Presence and proactive police work reduce opportunity",
+"Only detectives prevent crime",
+"Intervention occurs before prevention"
+],
+c:1
+},
+
+{
+q:"Observation is BEST defined as:",
+a:[
+"Random public monitoring",
+"Awareness allowing recognition of potential criminal activity",
+"Mandatory CCTV review",
+"Searching all suspicious persons"
+],
+c:1
+},
+
+{
+q:"A suspicious individual repeatedly filming barricades while remaining in the same area for extended periods MOST strongly suggests:",
+a:[
+"Normal tourism",
+"Hostile surveillance activity",
+"A First Amendment violation automatically",
+"Disorderly conduct"
+],
+c:1
+}
+
+];
+
+const quiz=document.getElementById("quiz");
+
+questions.forEach((q,index)=>{
+
+const div=document.createElement("div");
+div.className="question";
+
+let answers="";
+
+q.a.forEach((choice,i)=>{
+answers+=`
+<label>
+<input type="radio" name="q${index}" value="${i}">
+${choice}
+</label><br><br>
+`;
+});
+
+div.innerHTML=`
+<h3>Question ${index+1}</h3>
+<p>${q.q}</p>
+${answers}
+<button onclick="checkAnswer(${index})">Check Answer</button>
+<div id="feedback${index}" class="feedback"></div>
+`;
+
+quiz.appendChild(div);
+
+});
+
+function checkAnswer(index){
+
+const selected=document.querySelector(`input[name="q${index}"]:checked`);
+const feedback=document.getElementById(`feedback${index}`);
+
+if(!selected){
+feedback.style.display="block";
+feedback.className="feedback incorrect";
+feedback.innerHTML="Select an answer.";
+return;
+}
+
+const answer=parseInt(selected.value);
+
+if(answer===questions[index].c){
+feedback.style.display="block";
+feedback.className="feedback correct";
+feedback.innerHTML="Correct";
+}
+else{
+feedback.style.display="block";
+feedback.className="feedback incorrect";
+feedback.innerHTML=`Incorrect. Correct answer: ${questions[index].a[questions[index].c]}`;
+}
+
+}
+
+</script>
+
+</body>
+</html>
